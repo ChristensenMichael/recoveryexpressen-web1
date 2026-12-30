@@ -44,13 +44,11 @@
   </script>
 
   <style>
-    /* Grundopsætning til stabil fuldskærmsvisning i både stående og liggende format */
     html, body {
       min-height: 100dvh;
       overscroll-behavior-y: none;
     }
 
-    /* Dynamisk ur- og overskriftsskalering på aktiv timer-skærm (tilpasset både portræt og landskab) */
     .timer-clock-text {
       font-size: clamp(3.3rem, min(16vw, 24dvh), 12.5rem);
       line-height: 0.96;
@@ -62,7 +60,6 @@
       line-height: 1.08;
     }
 
-    /* Ekstra luft for frontkamera / notch / statusbar i lodret visning */
     .timer-top-safe {
       padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
       padding-left: calc(env(safe-area-inset-left, 0px) + 0.85rem);
@@ -82,7 +79,6 @@
       min-height: 2.25rem;
     }
 
-    /* Default (stående / portræt): Centreret lodret stak */
     .timer-center-row {
       display: flex;
       flex-direction: column;
@@ -97,7 +93,6 @@
       text-align: center;
     }
 
-    /* Liggende format (horisontal): 3 kolonner side om side på tværs af skærmen */
     @media (orientation: landscape) and (max-height: 540px) {
       .timer-top-safe {
         padding-top: calc(env(safe-area-inset-top, 0px) + 0.35rem);
@@ -180,7 +175,7 @@
         font-size: 0.72rem;
       }
     }
-    /* Diskret 15-sekunders forvarsel (Dagslys) */
+
     @keyframes prewarnDayPulse {
       0%, 100% {
         box-shadow: inset 0 0 0 0px rgba(217, 119, 6, 0);
@@ -192,7 +187,6 @@
       }
     }
 
-    /* Diskret 15-sekunders forvarsel (Aften/Mørke) */
     @keyframes prewarnNightPulse {
       0%, 100% {
         box-shadow: inset 0 0 0 8px rgba(245, 158, 11, 0.35);
@@ -210,7 +204,6 @@
       animation: prewarnNightPulse 1.35s ease-in-out infinite;
     }
 
-    /* Diskret 15-sekunders forvarsel: Maske på igen (Dagslys) */
     @keyframes prewarnMaskOnDayPulse {
       0%, 100% {
         box-shadow: inset 0 0 0 0px rgba(1, 63, 88, 0);
@@ -222,7 +215,6 @@
       }
     }
 
-    /* Diskret 15-sekunders forvarsel: Maske på igen (Aften/Mørke) */
     @keyframes prewarnMaskOnNightPulse {
       0%, 100% {
         box-shadow: inset 0 0 0 8px rgba(182, 204, 215, 0.35);
@@ -240,7 +232,6 @@
       animation: prewarnMaskOnNightPulse 1.35s ease-in-out infinite;
     }
 
-    /* Renset styling til range-slidere */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -270,7 +261,6 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     }
 
-    /* Spole-slider på aktiv timer-skærm */
     input[type="range"].seek-slider {
       background: rgba(21, 31, 40, 0.22);
       height: 8px;
@@ -299,7 +289,6 @@
       border: 3px solid #013F58;
     }
 
-    /* Aften/mørke-tema på opsætningsskærmen */
     body.setup-night {
       background-color: #0b141b;
       color: #FAF9F6;
@@ -334,6 +323,14 @@
     body.setup-night .time-step-btn:hover {
       background-color: #21384a;
     }
+    body.setup-night .eq-video-link {
+      background-color: #182a38;
+      border-color: #3a5d75;
+      color: #FAF9F6;
+    }
+    body.setup-night .eq-video-link:hover {
+      background-color: #21384a;
+    }
   </style>
 
   <!-- Google Tag Manager -->
@@ -346,12 +343,9 @@
 </head>
 <body class="bg-[#FAF9F6] text-rl-black font-sans antialiased transition-colors duration-300">
 
-  <!-- ===================================================================== -->
   <!-- OPSÆTNINGSSKÆRM -->
-  <!-- ===================================================================== -->
   <div id="setupScreen" class="min-h-[100dvh] flex flex-col pb-24">
 
-    <!-- HEADER -->
     <header class="bg-rl-darkblue shadow-md sticky top-0 z-40 border-b border-white/10 h-20 flex items-center">
       <nav class="container mx-auto px-4 sm:px-6 max-w-5xl flex items-center justify-between w-full gap-3">
         <a href="index.html" class="flex items-center gap-3 group py-1 min-w-0">
@@ -390,15 +384,12 @@
       </nav>
     </header>
 
-    <!-- HOVEDINDHOLD -->
     <main class="container mx-auto px-4 sm:px-6 max-w-4xl pt-6 sm:pt-8 space-y-5 flex-1">
 
-      <!-- Banner der kun vises, når siden åbnes via et delt link -->
       <div id="sharedProtocolBanner" class="hidden rounded-2xl border border-rl-darkblue/25 bg-rl-lightblue/35 px-4 py-3 text-center text-xs sm:text-sm font-medium text-heading text-rl-darkblue shadow-xs">
         Protokol klargjort af <strong>RecoveryExpressen</strong> – tjek udluftningsventilen før start
       </div>
 
-      <!-- Intro-linje -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rl-taupe">HBOT sekvenstimer</span>
@@ -421,7 +412,6 @@
           </span>
         </div>
 
-        <!-- Trykvalg (ATA / PSI / kPa) -->
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <p class="text-xs font-medium text-muted text-rl-black/70">Vælg måltryk (standard tryktid = 1 min pr. 0,1 ATA):</p>
@@ -456,9 +446,7 @@
           </div>
         </div>
 
-        <!-- 5 separate tidsfelter -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
-          <!-- Felt 1: Indstigningstid før start -->
           <div class="surface-subtle bg-[#FAF9F6] border border-rl-lightbg rounded-2xl p-3 flex flex-col justify-between gap-2">
             <label for="entryDelayInput" class="text-xs font-semibold text-muted text-rl-black/75 leading-tight">Indstigningstid før start</label>
             <div class="flex items-center gap-1.5">
@@ -472,7 +460,6 @@
             </div>
           </div>
 
-          <!-- Felt 2: Tryksætningstid -->
           <div class="surface-subtle bg-[#FAF9F6] border border-rl-lightbg rounded-2xl p-3 flex flex-col justify-between gap-2">
             <label for="pressurizeInput" class="text-xs font-semibold text-muted text-rl-black/75 leading-tight flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-rl-lightblue border border-rl-darkblue/40 shrink-0"></span>
@@ -489,7 +476,6 @@
             </div>
           </div>
 
-          <!-- Felt 3: Ilt-interval (10–30 min) -->
           <div class="surface-subtle bg-[#FAF9F6] border border-rl-lightbg rounded-2xl p-3 flex flex-col justify-between gap-2">
             <label for="oxygenBlockInput" class="text-xs font-semibold text-muted text-rl-black/75 leading-tight flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-rl-lightblue border border-rl-darkblue/40 shrink-0"></span>
@@ -506,7 +492,6 @@
             </div>
           </div>
 
-          <!-- Felt 4: Luftpause (5–7 min, afhængigt af VO2max) -->
           <div class="surface-subtle bg-[#FAF9F6] border border-rl-lightbg rounded-2xl p-3 flex flex-col justify-between gap-2">
             <label for="pauseInput" class="text-xs font-semibold text-muted text-rl-black/75 leading-tight flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-amber-400 border border-amber-600/40 shrink-0"></span>
@@ -523,7 +508,6 @@
             </div>
           </div>
 
-          <!-- Felt 5: Tryksænkningstid -->
           <div class="surface-subtle bg-[#FAF9F6] border border-rl-lightbg rounded-2xl p-3 flex flex-col justify-between gap-2">
             <label for="depressurizeInput" class="text-xs font-semibold text-muted text-rl-black/75 leading-tight flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-[#7A94A3] shrink-0"></span>
@@ -554,6 +538,22 @@
           </div>
         </div>
 
+        <!-- Mobilvenligt link til trykudligningsvideo (åbner i ny fane uden at afbryde indstillinger) -->
+        <div class="pt-3 border-t border-rl-lightbg/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <p class="text-xs text-muted text-rl-black/75 leading-snug">
+            Første gang eller svært ved at udligne trykket i ørerne?
+          </p>
+          <a
+            href="https://rechargelife.dk/forberedelse.html#trykudligning"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="eq-video-link inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full sm:w-auto px-4 py-2 rounded-full border border-rl-darkblue/30 bg-rl-lightblue/25 hover:bg-rl-lightblue/45 text-rl-darkblue text-xs font-semibold transition shrink-0 text-center"
+          >
+            <span>Se video om trykudligning (10 min.)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
         <p class="text-[11px] text-muted text-rl-taupe">
           Indstigning: 0–10 min &middot; Tryksætning og sænkning: 1–20 min &middot; Ilt pr. blok: 10–30 min &middot; Luftpause: 5–7 min (justeres efter VO₂max). Brug pilene eller tast direkte i formatet <span class="font-semibold">MM:SS</span>.
         </p>
@@ -571,7 +571,6 @@
           </span>
         </div>
 
-        <!-- 4 program-knapper -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="presetButtons">
           <button type="button" data-preset="0" class="preset-btn p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer">
             <span class="font-bold text-sm block">Ingen pause</span>
@@ -591,7 +590,6 @@
           </button>
         </div>
 
-        <!-- Kombineret SVG Trykkurve -->
         <div class="pt-3 border-t border-rl-lightbg/70">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span id="chartProfileLabel" class="text-xs font-semibold uppercase tracking-[0.15em] text-rl-taupe">Trykprofil (ATA over tid)</span>
@@ -610,7 +608,6 @@
           </div>
         </div>
 
-        <!-- Iltenheder (OTU / UPTD) beregning -->
         <div class="surface-subtle bg-[#FAF9F6] border border-rl-lightbg rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -647,7 +644,6 @@
           <h2 class="font-serif text-2xl text-heading text-rl-darkblue">Skærmtilstand og lydsignal</h2>
         </div>
 
-        <!-- Dagslys vs. Aften/Mørke -->
         <div class="space-y-2">
           <div class="grid grid-cols-2 gap-2.5">
             <button type="button" data-theme="day" class="theme-btn p-3.5 rounded-2xl border-2 flex items-center justify-center gap-2 font-semibold text-sm transition cursor-pointer">
@@ -661,7 +657,6 @@
           </div>
         </div>
 
-        <!-- Lydvalg, gentagelser, egen lydfil & lydstyrke -->
         <div class="pt-4 border-t border-rl-lightbg/70 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <label for="soundSelect" class="text-xs font-semibold uppercase tracking-wider text-muted text-rl-taupe">Lydsignal ved faseskift</label>
@@ -699,7 +694,6 @@
 
           <audio id="customAudioPlayer" preload="auto" class="hidden"></audio>
 
-          <!-- Gentagelser inden for 5 sekunder -->
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span class="text-xs font-semibold text-muted text-rl-taupe">Gentag lyd inden for 5 sek.</span>
             <div class="inline-flex items-center rounded-full bg-rl-lightbg/70 p-0.5 border border-rl-lightbg text-xs font-semibold" id="soundRepeatButtons" role="group" aria-label="Antal gentagelser af lydsignal">
@@ -709,7 +703,6 @@
             </div>
           </div>
 
-          <!-- Lydstyrke -->
           <div class="flex items-center gap-3 pt-1">
             <span class="text-xs font-semibold text-muted text-rl-taupe w-20 shrink-0">Lydniveau</span>
             <input type="range" id="volumeSlider" min="0" max="100" value="85" class="flex-1 cursor-pointer" aria-label="Lydniveau" />
@@ -788,9 +781,9 @@
     </div>
   </div>
 
-<section id="timerScreen" class="hidden fixed inset-0 z-30 flex-col justify-between select-none transition-colors duration-300 overflow-hidden">
+  <!-- AKTIV TIMER-SKÆRM -->
+  <section id="timerScreen" class="hidden fixed inset-0 z-30 flex-col justify-between select-none transition-colors duration-300 overflow-hidden">
 
-    <!-- Topbjælke: Klokkeslæt øverst til venstre · Nedtonet "Skærm vågen" · Fuldskærm længst til højre -->
     <div class="timer-top-safe w-full flex items-center justify-between gap-2 z-10 min-w-0">
       <div class="flex items-center gap-2 min-w-0">
         <span id="currentClockBadge" class="timer-pill inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold tabular-nums shrink-0" aria-label="Aktuelt klokkeslæt">
@@ -822,7 +815,6 @@
       </div>
     </div>
 
-    <!-- Center: Forvarsel, samt horisontal række: (Titel + Trin + Næste) til venstre · Timer i midten · Guidance til højre -->
     <div class="flex-1 flex flex-col items-center justify-center px-3 sm:px-4 text-center z-10 min-h-0">
       <div id="preWarnBanner" class="hidden mb-2 sm:mb-3 px-4 py-1.5 rounded-full bg-amber-500 text-rl-black font-black text-xs sm:text-base tracking-wide shadow-lg animate-pulse">
         <span id="preWarnLabel">Gør klar: Maske af om</span> <span id="preWarnSec" class="tabular-nums">15</span> sek.
@@ -849,7 +841,7 @@
         Sat på pause
       </div>
     </div>
-    <!-- Bundsektion -->
+
     <div class="timer-bottom-safe w-full flex flex-col gap-2 z-10">
       <div class="w-full max-w-5xl mx-auto">
         <div id="liveChartBox" class="relative w-full rounded-2xl border border-current/20 px-3 py-2 backdrop-blur-sm shadow-sm overflow-hidden">
@@ -897,9 +889,8 @@
       </div>
     </div>
   </section>
-  <!-- ===================================================================== -->
+
   <!-- MODAL: BEKRÆFT STOP AF BEHANDLING -->
-  <!-- ===================================================================== -->
   <div id="stopConfirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4">
     <div class="bg-[#FAF9F6] text-rl-black w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-rl-lightbg space-y-4 text-center">
       <h3 class="font-serif text-2xl text-rl-darkblue">Afslut behandlingen?</h3>
@@ -915,9 +906,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
   <!-- MODAL: GEM SOM APP / DESKTOP -->
-  <!-- ===================================================================== -->
   <div id="installModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4 overflow-y-auto">
     <div class="bg-[#FAF9F6] text-rl-black w-full max-w-lg rounded-3xl shadow-2xl border border-rl-lightbg overflow-hidden my-auto">
       <div class="bg-rl-darkblue text-white px-6 py-5 flex items-center justify-between">
@@ -1017,9 +1006,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
   <!-- MODAL: DISKRET FEEDBACK-FORMULAR (AJAX FORMSPREE) -->
-  <!-- ===================================================================== -->
   <div id="feedback-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm p-4">
     <div id="feedback-modal-content" class="bg-[#FAF9F6] text-rl-black w-full max-w-md p-7 sm:p-9 relative shadow-2xl rounded-3xl border border-rl-lightbg transform scale-95 transition-transform duration-300">
       <button type="button" id="close-feedback-modal" class="absolute top-5 right-5 text-rl-black/50 hover:text-rl-black transition-colors cursor-pointer" aria-label="Luk">
@@ -1056,9 +1043,6 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: LOGIK, TRYKKURVE, OTU, WEB AUDIO, WAKE LOCK & COOKIE -->
-  <!-- ===================================================================== -->
   <script>
     (function () {
       'use strict';
@@ -1180,7 +1164,6 @@
         testSoundBtn: document.getElementById('testSoundBtn'),
         startBtn: document.getElementById('startBtn'),
 
-        // Aktiv skærm
         stepBadge: document.getElementById('stepBadge'),
         chartStepCenter: document.getElementById('chartStepCenter'),
         currentClockBadge: document.getElementById('currentClockBadge'),
@@ -1212,12 +1195,10 @@
         timerPills: document.querySelectorAll('.timer-pill'),
         timerCtrlBtns: document.querySelectorAll('.timer-ctrl-btn'),
 
-        // Stop-bekræftelse
         stopConfirmModal: document.getElementById('stopConfirmModal'),
         cancelStopBtn: document.getElementById('cancelStopBtn'),
         confirmStopBtn: document.getElementById('confirmStopBtn'),
 
-        // Install-modal
         openInstallModalBtn: document.getElementById('openInstallModalBtn'),
         installModal: document.getElementById('installModal'),
         closeInstallModalBtn: document.getElementById('closeInstallModalBtn'),
@@ -1330,9 +1311,7 @@
 
       function formatVentRatePerMinute(unit) {
         const u = unit || state.pressureUnit;
-        if (u === 'PSI') {
-          return '10 PSI/min';
-        }
+        if (u === 'PSI') return '10 PSI/min';
         if (u === 'kPa') {
           const kpaRate = Math.round((10 / 14.5038) * 100);
           return 'ca. ' + kpaRate + ' kPa/min (10 PSI/min)';
@@ -1388,9 +1367,6 @@
         return Math.min(maxSec, Math.max(minSec, sec));
       }
 
-      /* -------------------------------------------------------------------
-       * 4. INDLÆS / GEM BRUGERPRÆFERENCER + URL-DELINGSPROTOKOL
-       * ------------------------------------------------------------------- */
       function loadPreferences() {
         const cookieUnit = getCookie(UNIT_COOKIE_NAME);
         if (['ATA', 'PSI', 'kPa'].includes(cookieUnit)) {
@@ -1530,9 +1506,6 @@
         } catch (err) {}
       }
 
-      /* -------------------------------------------------------------------
-       * 5. BYG HBOT-SEKVENSTABEL (OPDELT GUIDANCE FRA BRUGERMANUALEN)
-       * ------------------------------------------------------------------- */
       function buildPhases() {
         const phases = [];
         const ata = state.pressureAta;
@@ -1548,7 +1521,6 @@
           cursorSec = endSec;
         }
 
-        // 1. Indstigning: lynlåse + udluftningsventil + trykudligning/maske
         if (state.entryDelaySec > 0) {
           pushPhase({
             type: 'entry',
@@ -1565,7 +1537,6 @@
           });
         }
 
-        // 2. Tryksætning: trykudligning er vigtigere end maskebrug + udluftningsventil ved ubehag
         pushPhase({
           type: 'pressurize',
           title: 'TRYKSÆTNING',
@@ -1580,7 +1551,6 @@
           strokeColor: sharedStroke
         });
 
-        // 3. Iltblokke og luftpauser
         const oxygenBlocks = state.preset + 1;
         const oxyLabel = state.oxygenBlockSec % 60 === 0
           ? (state.oxygenBlockSec / 60) + ' min'
@@ -1590,8 +1560,8 @@
           const isFirstBlock = (i === 0);
           const blockHint = state.chamberGuidance
             ? (isFirstBlock
-                ? 'Maksimalt tryk er opnået – slap af, træk vejret roligt og nyd behandlingen med masken på.'
-                : 'Tag masken på igen (åbn evt. ilthanen), slap af og træk vejret roligt gennem hele blokken.')
+              ? 'Maksimalt tryk er opnået – slap af, træk vejret roligt og nyd behandlingen med masken på.'
+              : 'Tag masken på igen (åbn evt. ilthanen), slap af og træk vejret roligt gennem hele blokken.')
             : '';
 
           pushPhase({
@@ -1626,7 +1596,6 @@
           }
         }
 
-        // 4. Tryksænkning: åbn udluftningsventil lidt ad gangen (~10 PSI/min), behold masken på
         const ventRateStr = formatVentRatePerMinute(state.pressureUnit);
         pushPhase({
           type: 'depressurize',
@@ -1656,9 +1625,6 @@
         return 1.0;
       }
 
-      /* -------------------------------------------------------------------
-       * 6. ILTENHEDER (OTU / UPTD) BEREGNING
-       * ------------------------------------------------------------------- */
       function computeOtuInfo(phases) {
         const pO2 = state.pressureAta * state.fiO2;
         let oxygenMinutes = 0;
@@ -1678,9 +1644,6 @@
         };
       }
 
-      /* -------------------------------------------------------------------
-       * 7. SVG TRYKKURVER
-       * ------------------------------------------------------------------- */
       function renderSetupPressureChart(phases) {
         const svg = el.setupPressureSvg;
         if (!svg || !phases.length) return;
@@ -1702,12 +1665,8 @@
         const maxAta = targetAta;
         const ataSpan = Math.max(0.2, maxAta - minAta);
 
-        function xOf(sec) {
-          return padL + (sec / totalSec) * plotW;
-        }
-        function yOf(ata) {
-          return padT + plotH - ((ata - minAta) / ataSpan) * plotH;
-        }
+        function xOf(sec) { return padL + (sec / totalSec) * plotW; }
+        function yOf(ata) { return padT + plotH - ((ata - minAta) / ataSpan) * plotH; }
 
         const gridColor = isNight ? 'rgba(182, 204, 215, 0.16)' : 'rgba(1, 63, 88, 0.12)';
         const axisTextColor = isNight ? '#B6CCD7' : '#586975';
@@ -1731,9 +1690,9 @@
           const y2 = yOf(p.endAta);
 
           const points = x1.toFixed(1) + ',' + baseY.toFixed(1) + ' ' +
-                         x1.toFixed(1) + ',' + y1.toFixed(1) + ' ' +
-                         x2.toFixed(1) + ',' + y2.toFixed(1) + ' ' +
-                         x2.toFixed(1) + ',' + baseY.toFixed(1);
+            x1.toFixed(1) + ',' + y1.toFixed(1) + ' ' +
+            x2.toFixed(1) + ',' + y2.toFixed(1) + ' ' +
+            x2.toFixed(1) + ',' + baseY.toFixed(1);
 
           html += '<polygon points="' + points + '" fill="' + p.fillColor + '" />';
           html += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + p.strokeColor + '" stroke-width="3" stroke-linecap="round" />';
@@ -1787,22 +1746,16 @@
         const minAta = 1.0;
         const ataSpan = Math.max(0.2, targetAta - minAta);
 
-        function xOf(sec) {
-          return padL + (Math.min(totalSec, Math.max(0, sec)) / totalSec) * plotW;
-        }
-        function yOf(ata) {
-          return padT + plotH - ((ata - minAta) / ataSpan) * plotH;
-        }
+        function xOf(sec) { return padL + (Math.min(totalSec, Math.max(0, sec)) / totalSec) * plotW; }
+        function yOf(ata) { return padT + plotH - ((ata - minAta) / ataSpan) * plotH; }
 
         const baseY = yOf(minAta);
         const topY = yOf(targetAta);
         let html = '';
 
-        // Top- og bundlinje i selve kurven
         html += '<line x1="' + padL + '" y1="' + topY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + topY.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="4 4" />';
         html += '<line x1="' + padL + '" y1="' + baseY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + baseY.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />';
 
-        // Faseflader og kurvelinjer (uden tekst inde i SVG)
         phases.forEach(function (p, idx) {
           const x1 = xOf(p.startSec);
           const x2 = xOf(p.endSec);
@@ -1811,15 +1764,14 @@
           const isCurrent = state.isRunning && idx === state.currentPhaseIndex;
 
           const points = x1.toFixed(1) + ',' + baseY.toFixed(1) + ' ' +
-                         x1.toFixed(1) + ',' + y1.toFixed(1) + ' ' +
-                         x2.toFixed(1) + ',' + y2.toFixed(1) + ' ' +
-                         x2.toFixed(1) + ',' + baseY.toFixed(1);
+            x1.toFixed(1) + ',' + y1.toFixed(1) + ' ' +
+            x2.toFixed(1) + ',' + y2.toFixed(1) + ' ' +
+            x2.toFixed(1) + ',' + baseY.toFixed(1);
 
           html += '<polygon points="' + points + '" fill="' + p.strokeColor + '" fill-opacity="' + (isCurrent ? '0.46' : '0.26') + '" />';
           html += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + p.strokeColor + '" stroke-width="' + (isCurrent ? '4.5' : '3') + '" stroke-linecap="round" />';
         });
 
-        // Live tidsmarkør
         const clampedSec = Math.min(totalSec, Math.max(0, elapsedSec));
         const curX = xOf(clampedSec);
         const curAta = getAtaAtElapsed(phases, clampedSec);
@@ -1831,7 +1783,6 @@
 
         svg.innerHTML = html;
 
-        // Skarp HTML-tekst uden for SVG'en (ingen strækning)
         const topAtaEl = document.getElementById('chartTopAtaLabel');
         const curBadgeEl = document.getElementById('chartCurAtaBadge');
         const startMinEl = document.getElementById('chartStartMinLabel');
@@ -1846,9 +1797,6 @@
         if (endMinEl) endMinEl.textContent = formatDaNumber(totalMin, 0) + ' min';
       }
 
-      /* -------------------------------------------------------------------
-       * 8. OPDATÉR OPSÆTNINGSSKÆRMENS UI
-       * ------------------------------------------------------------------- */
       function renderSetupUI() {
         const isNight = state.theme === 'night';
         document.body.classList.toggle('setup-night', isNight);
@@ -1898,31 +1846,15 @@
           }
         });
 
-        if (document.activeElement !== el.entryDelayInput) {
-          el.entryDelayInput.value = formatSecondsToMMSS(state.entryDelaySec);
-        }
-        if (document.activeElement !== el.pressurizeInput) {
-          el.pressurizeInput.value = formatSecondsToMMSS(state.pressurizeSec);
-        }
-        if (document.activeElement !== el.oxygenBlockInput) {
-          el.oxygenBlockInput.value = formatSecondsToMMSS(state.oxygenBlockSec);
-        }
-        if (document.activeElement !== el.pauseInput) {
-          el.pauseInput.value = formatSecondsToMMSS(state.pauseSec);
-        }
-        if (document.activeElement !== el.depressurizeInput) {
-          el.depressurizeInput.value = formatSecondsToMMSS(state.depressurizeSec);
-        }
+        if (document.activeElement !== el.entryDelayInput) el.entryDelayInput.value = formatSecondsToMMSS(state.entryDelaySec);
+        if (document.activeElement !== el.pressurizeInput) el.pressurizeInput.value = formatSecondsToMMSS(state.pressurizeSec);
+        if (document.activeElement !== el.oxygenBlockInput) el.oxygenBlockInput.value = formatSecondsToMMSS(state.oxygenBlockSec);
+        if (document.activeElement !== el.pauseInput) el.pauseInput.value = formatSecondsToMMSS(state.pauseSec);
+        if (document.activeElement !== el.depressurizeInput) el.depressurizeInput.value = formatSecondsToMMSS(state.depressurizeSec);
 
-        const oxyMinShort = state.oxygenBlockSec % 60 === 0
-          ? String(state.oxygenBlockSec / 60)
-          : formatSecondsToMMSS(state.oxygenBlockSec);
-        const pauseMinShort = state.pauseSec % 60 === 0
-          ? String(state.pauseSec / 60)
-          : formatSecondsToMMSS(state.pauseSec);
-        const pauseLegendText = state.pauseSec % 60 === 0
-          ? (state.pauseSec / 60) + ' min'
-          : formatSecondsToMMSS(state.pauseSec);
+        const oxyMinShort = state.oxygenBlockSec % 60 === 0 ? String(state.oxygenBlockSec / 60) : formatSecondsToMMSS(state.oxygenBlockSec);
+        const pauseMinShort = state.pauseSec % 60 === 0 ? String(state.pauseSec / 60) : formatSecondsToMMSS(state.pauseSec);
+        const pauseLegendText = state.pauseSec % 60 === 0 ? (state.pauseSec / 60) + ' min' : formatSecondsToMMSS(state.pauseSec);
         if (el.presetSub0) el.presetSub0.textContent = oxyMinShort + ' min ilt';
         if (el.presetSub1) el.presetSub1.textContent = oxyMinShort + ' / ' + pauseMinShort + ' / ' + oxyMinShort + ' min';
         if (el.presetSub2) el.presetSub2.textContent = '3 × ' + oxyMinShort + ' + 2 × ' + pauseMinShort;
@@ -1984,9 +1916,6 @@
         el.oxygenTimeValue.textContent = otuInfo.oxygenMinutes + ' min';
       }
 
-      /* -------------------------------------------------------------------
-       * 9. WEB AUDIO API – MED 1, 2 ELLER 3 GENTAGELSER INDEN FOR 5 SEK.
-       * ------------------------------------------------------------------- */
       function clearActiveSoundTimers() {
         while (activeSoundTimers.length) {
           clearTimeout(activeSoundTimers.pop());
@@ -2198,9 +2127,6 @@
         }
       }
 
-      /* -------------------------------------------------------------------
-       * 10. SCREEN WAKE LOCK API
-       * ------------------------------------------------------------------- */
       async function requestWakeLock() {
         if (!('wakeLock' in navigator)) {
           if (el.wakeLockBadge) {
@@ -2238,9 +2164,6 @@
         }
       });
 
-      /* -------------------------------------------------------------------
-       * 11. AKTIV TIMER-SKÆRM: FARVETEMA, SPOLE & TID
-       * ------------------------------------------------------------------- */
       function getPreWarnInfo(phaseIndex, remainingSec) {
         if (remainingSec <= 0 || remainingSec > 15) return null;
         const phase = state.phases[phaseIndex];
@@ -2632,10 +2555,6 @@
         renderSetupUI();
       }
 
-      /* -------------------------------------------------------------------
-       * 12. EVENT LISTENERS
-       * ------------------------------------------------------------------- */
-
       if (el.shareSetupBtn) {
         el.shareSetupBtn.addEventListener('click', async function () {
           const finalLink = buildShareUrl();
@@ -2881,9 +2800,7 @@
       el.customAudioInput.addEventListener('change', function (e) {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        if (state.customAudioUrl) {
-          URL.revokeObjectURL(state.customAudioUrl);
-        }
+        if (state.customAudioUrl) URL.revokeObjectURL(state.customAudioUrl);
         state.customAudioUrl = URL.createObjectURL(file);
         state.customAudioName = file.name;
         el.customAudioPlayer.src = state.customAudioUrl;
@@ -2896,9 +2813,7 @@
       });
 
       el.clearCustomAudioBtn.addEventListener('click', function () {
-        if (state.customAudioUrl) {
-          URL.revokeObjectURL(state.customAudioUrl);
-        }
+        if (state.customAudioUrl) URL.revokeObjectURL(state.customAudioUrl);
         state.customAudioUrl = null;
         state.customAudioName = null;
         el.customAudioInput.value = '';
@@ -2917,9 +2832,7 @@
         el.fullscreenBtn.addEventListener('click', toggleFullscreen);
       }
 
-      el.seekSlider.addEventListener('pointerdown', function () {
-        state.isScrubbing = true;
-      });
+      el.seekSlider.addEventListener('pointerdown', function () { state.isScrubbing = true; });
       el.seekSlider.addEventListener('input', function () {
         state.isScrubbing = true;
         seekToElapsedSec(Number(el.seekSlider.value));
@@ -2928,9 +2841,7 @@
         state.isScrubbing = false;
         seekToElapsedSec(Number(el.seekSlider.value));
       });
-      el.seekSlider.addEventListener('pointerup', function () {
-        state.isScrubbing = false;
-      });
+      el.seekSlider.addEventListener('pointerup', function () { state.isScrubbing = false; });
 
       el.toggleThemeActiveBtn.addEventListener('click', function () {
         state.theme = state.theme === 'day' ? 'night' : 'day';
@@ -2975,9 +2886,7 @@
       el.skipPhaseBtn.addEventListener('click', function () {
         if (!state.isRunning) return;
         lastPreWarnMode = null;
-        if (el.preWarnBanner) {
-          el.preWarnBanner.classList.add('hidden');
-        }
+        if (el.preWarnBanner) el.preWarnBanner.classList.add('hidden');
         enterPhase(state.currentPhaseIndex + 1, false);
       });
 
@@ -2988,22 +2897,14 @@
         }
         el.stopConfirmModal.classList.remove('hidden');
       });
-      el.cancelStopBtn.addEventListener('click', function () {
-        el.stopConfirmModal.classList.add('hidden');
-      });
+      el.cancelStopBtn.addEventListener('click', function () { el.stopConfirmModal.classList.add('hidden'); });
       el.confirmStopBtn.addEventListener('click', stopAndReturnToSetup);
       el.stopConfirmModal.addEventListener('click', function (e) {
-        if (e.target === el.stopConfirmModal) {
-          el.stopConfirmModal.classList.add('hidden');
-        }
+        if (e.target === el.stopConfirmModal) el.stopConfirmModal.classList.add('hidden');
       });
 
-      function openInstallModal() {
-        el.installModal.classList.remove('hidden');
-      }
-      function closeInstallModal() {
-        el.installModal.classList.add('hidden');
-      }
+      function openInstallModal() { el.installModal.classList.remove('hidden'); }
+      function closeInstallModal() { el.installModal.classList.add('hidden'); }
       el.openInstallModalBtn.addEventListener('click', openInstallModal);
       el.closeInstallModalBtn.addEventListener('click', closeInstallModal);
       el.closeInstallModalFooterBtn.addEventListener('click', closeInstallModal);
@@ -3029,9 +2930,7 @@
       window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
         state.deferredInstallPrompt = e;
-        if (el.nativeInstallWrapper) {
-          el.nativeInstallWrapper.classList.remove('hidden');
-        }
+        if (el.nativeInstallWrapper) el.nativeInstallWrapper.classList.remove('hidden');
       });
 
       if (el.nativeInstallBtn) {
@@ -3044,9 +2943,6 @@
         });
       }
 
-      /* -------------------------------------------------------------------
-       * 13. INITIALISERING
-       * ------------------------------------------------------------------- */
       try {
         const manifestLink = document.getElementById('pwaManifestLink');
         if (manifestLink) {
@@ -3125,12 +3021,12 @@
               window.trackTimerEvent('timer_feedback_submit');
               form.innerHTML =
                 '<div class="text-center py-6">' +
-                  '<h4 class="text-rl-darkblue font-serif text-2xl mb-2">Tak for din feedback</h4>' +
-                  '<p class="text-sm text-rl-taupe mb-6">Den hjælper os med at gøre timeren endnu bedre.</p>' +
-                  '<div class="w-12 h-12 mx-auto rounded-full border-2 border-rl-lightblue/60 flex items-center justify-center mb-2">' +
-                    '<span id="feedback-countdown" class="font-serif text-xl font-bold text-rl-darkblue">7</span>' +
-                  '</div>' +
-                  '<p class="text-[10px] text-rl-taupe uppercase tracking-widest">Lukker automatisk</p>' +
+                '<h4 class="text-rl-darkblue font-serif text-2xl mb-2">Tak for din feedback</h4>' +
+                '<p class="text-sm text-rl-taupe mb-6">Den hjælper os med at gøre timeren endnu bedre.</p>' +
+                '<div class="w-12 h-12 mx-auto rounded-full border-2 border-rl-lightblue/60 flex items-center justify-center mb-2">' +
+                '<span id="feedback-countdown" class="font-serif text-xl font-bold text-rl-darkblue">7</span>' +
+                '</div>' +
+                '<p class="text-[10px] text-rl-taupe uppercase tracking-widest">Lukker automatisk</p>' +
                 '</div>';
 
               var t = 7;
